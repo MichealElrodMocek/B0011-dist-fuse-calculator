@@ -326,11 +326,15 @@ class FuseItem(QGraphicsItem):
 
     @property
     def fuse(self):
-        return self.doc.feeder.segments[self.seg_id].fuse
+        # None while the scene is still removing this item after its segment
+        # or fuse is gone: Qt can emit selectionChanged mid-removal.
+        seg = self.doc.feeder.segments.get(self.seg_id)
+        return seg.fuse if seg is not None else None
 
     @property
-    def element_id(self) -> str:
-        return self.fuse.id
+    def element_id(self) -> str | None:
+        fuse = self.fuse
+        return fuse.id if fuse is not None else None
 
     def update_geometry(self, seg_item: SegmentItem) -> None:
         a, b = seg_item.p_up, seg_item.p_down

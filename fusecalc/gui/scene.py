@@ -63,6 +63,7 @@ class OneLineScene(QGraphicsScene):
 
     def rebuild(self) -> None:
         self.cancel_line()
+        self.clearSelection()  # one selectionChanged, not one per removed item
         for group in (self.fuses, self.segments, self.nodes):
             for item in group.values():
                 self.removeItem(item)
@@ -169,7 +170,8 @@ class OneLineScene(QGraphicsScene):
     # ---------------------------------------------------------- selection
 
     def selected_ids(self) -> list[str]:
-        return [item.element_id for item in self.selectedItems() if hasattr(item, "element_id")]
+        ids = (getattr(item, "element_id", None) for item in self.selectedItems())
+        return [i for i in ids if i is not None]
 
     def item_for(self, element_id: str):
         if element_id in self.nodes:
