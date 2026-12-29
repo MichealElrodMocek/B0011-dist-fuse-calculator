@@ -1,4 +1,4 @@
-# dist-fuse-calculator
+# B0011 · dist-fuse-calculator
 
 A design-assist tool for overcurrent fuses on radial medium-voltage distribution feeders: ECE 6320 term project by Gabriel Chamon and Micheal Elrod-Mocek.
 
@@ -13,8 +13,8 @@ You draw the feeder as a one-line diagram. The tool proposes fuse locations, wor
 Requires Python 3.10+.
 
 ```bash
-git clone https://github.com/MichealElrodMocek/dist-fuse-calculator.git
-cd dist-fuse-calculator
+git clone https://github.com/MichealElrodMocek/B0011-dist-fuse-calculator.git
+cd B0011-dist-fuse-calculator
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt  # PySide6, numpy, pytest, and this repo in editable mode
